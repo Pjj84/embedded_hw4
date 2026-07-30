@@ -1,0 +1,115 @@
+services:
+  master:
+    build: 
+        context: .
+        dockerfile: Dockerfile.master
+    container_name: master
+    command: >
+      bash -c "./master_server master.db ${MASTER_IP}:${LOCAL_PORT} ${MASTER_MEMCACHE_IP} ${LOCAL_PORT} ${MQTT_BROKER_IP}:${MQTT_BROKER_LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${MASTER_IP}
+    ports:
+      - "${MASTER_PORT}:${LOCAL_PORT}"
+    depends_on:
+       mqtt_broker:
+         condition: service_started
+       master_memcache:
+         condition: service_started
+      
+  master_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: master_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${MASTER_MEMCACHE_IP}
+    ports:
+      - "${MASTER_MEMCACHE_PORT}:${LOCAL_PORT}"
+      
+  mqtt_broker:
+    build:
+      context: .
+      dockerfile: Dockerfile.mqtt
+    container_name: mqtt_broker
+    command: >
+      bash -c "echo 'listener ${MQTT_BROKER_LOCAL_PORT}' > mosquitto.conf &&
+      echo 'allow_anonymous true' >> mosquitto.conf &&
+      echo 'persistence true' >> mosquitto.conf &&
+      echo 'persistence_location /var/lib/mosquitto/' >> mosquitto.conf &&
+      echo 'log_dest stdout' >> mosquitto.conf &&
+      mosquitto -c mosquitto.conf"
+    networks:
+      iot-net:
+        ipv4_address: ${MQTT_BROKER_IP}
+    ports:
+      - "${MQTT_BROKER_PORT}:${MQTT_BROKER_LOCAL_PORT}"
+
+  slave1:
+    build: 
+        context: .
+        dockerfile: Dockerfile.slave1
+    container_name: slave1
+    command: >
+      bash -c "./slave_server slave1.db ${MASTER_MEMCACHE_IP} ${LOCAL_PORT} ${MQTT_BROKER_IP}:${MQTT_BROKER_LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE1_IP}
+    ports:
+      - "${SLAVE1_PORT}:${LOCAL_PORT}"
+    depends_on:
+       mqtt_broker:
+         condition: service_started
+       slave1_memcache:
+         condition: service_started
+
+  slave1_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: slave1_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE1_MEMCACHE_IP}
+    ports:
+      - "${SLAVE1_MEMCACHE_PORT}:${LOCAL_PORT}"
+
+  slave2:
+    build:
+        context: .
+        dockerfile: Dockerfile.slave2
+    container_name: slave2
+    command: >
+      bash -c "./slave_server slave2.db ${SLAVE2_MEMCACHE_IP} ${LOCAL_PORT} ${MQTT_BROKER_IP}:${MQTT_BROKER_LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE2_IP}
+    ports:
+      - "${SLAVE2_PORT}:${LOCAL_PORT}"
+    depends_on:
+       mqtt_broker:
+         condition: service_started
+       slave2_memcache:
+         condition: service_started
+      
+  slave2_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: slave2_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE2_MEMCACHE_IP}
+    ports:
+      - "${SLAVE2_MEMCACHE_PORT}:${LOCAL_PORT}"
+
+networks:
+  iot-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16      

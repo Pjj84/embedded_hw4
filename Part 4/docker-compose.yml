@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  master:
+    build: 
+        context: .
+        dockerfile: Dockerfile.master
+    container_name: master
+    command: >
+      bash -c "./master_server master.db ${MASTER_IP}:${LOCAL_PORT} ${MASTER_MEMCACHE_IP} ${LOCAL_PORT} ${SLAVE1_IP}:${LOCAL_PORT} ${SLAVE2_IP}:${LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${MASTER_IP}
+    ports:
+      - "${MASTER_PORT}:${LOCAL_PORT}"
+    depends_on:
+       master_memcache:
+         condition: service_started
+      
+  master_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: master_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${MASTER_MEMCACHE_IP}
+    ports:
+      - "${MASTER_MEMCACHE_PORT}:${LOCAL_PORT}"
+
+  slave1:
+    build: 
+        context: .
+        dockerfile: Dockerfile.slave1
+    container_name: slave1
+    command: >
+      bash -c "echo 'master agentx' > /etc/snmp/snmpd.conf && 
+      echo 'agentAddress udp:0.0.0.0:${LOCAL_PORT}' >> /etc/snmp/snmpd.conf && 
+      echo 'agentXSocket tcp:127.0.0.1:705' >> /etc/snmp/snmpd.conf && 
+      echo 'rocommunity public default .1.3.6.1.4.1' >> /etc/snmp/snmpd.conf && 
+      rm -f /var/run/snmpd.pid && 
+      snmpd -f -Lsd & 
+      sleep 2 && 
+      ./slave_server slave1.db"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE1_IP}
+    ports:
+      - "${SLAVE1_PORT}:${LOCAL_PORT}"
+    depends_on:
+       slave1_memcache:
+         condition: service_started
+
+  slave1_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: slave1_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE1_MEMCACHE_IP}
+    ports:
+      - "${SLAVE1_MEMCACHE_PORT}:${LOCAL_PORT}"
+
+  slave2:
+    build:
+        context: .
+        dockerfile: Dockerfile.slave2
+    container_name: slave2
+    # Pass database name as first argument to entrypoint_slave.sh
+    command: >
+      bash -c "echo 'master agentx' > /etc/snmp/snmpd.conf && 
+      echo 'agentAddress udp:0.0.0.0:${LOCAL_PORT}' >> /etc/snmp/snmpd.conf && 
+      echo 'agentXSocket tcp:127.0.0.1:705' >> /etc/snmp/snmpd.conf && 
+      echo 'rocommunity public default .1.3.6.1.4.1' >> /etc/snmp/snmpd.conf && 
+      rm -f /var/run/snmpd.pid && 
+      snmpd -f -Lsd & 
+      sleep 2 && 
+      ./slave_server slave2.db"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE2_IP}
+    ports:
+      - "${SLAVE2_PORT}:${LOCAL_PORT}"
+    depends_on:
+       slave2_memcache:
+         condition: service_started
+      
+  slave2_memcache:
+    build:
+        context: .
+        dockerfile: Dockerfile.memcache
+    container_name: slave2_memcache
+    command: memcached -m 64 -p ${LOCAL_PORT} -u root -l 0.0.0.0
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE2_MEMCACHE_IP}
+    ports:
+      - "${SLAVE2_MEMCACHE_PORT}:${LOCAL_PORT}"
+
+networks:
+  iot-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

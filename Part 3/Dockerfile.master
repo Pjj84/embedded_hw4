@@ -1,0 +1,16 @@
+FROM ubuntu:22.04
+
+RUN apt update && apt install -y g++ sqlite3 libsqlite3-dev memcached libmemcached-tools libmemcached-dev libmosquitto-dev
+
+ARG CACHEBUST=0
+
+COPY src/master_server.cpp /master_server.cpp
+COPY src/mongoose.c /mongoose.c
+COPY src/mongoose.h /mongoose.h
+COPY master/master_init_db.sh /master_init_db.sh
+COPY master/master_sensors.csv /master_sensors.csv
+
+RUN chmod +x /master_init_db.sh /master_sensors.csv
+RUN /master_init_db.sh /master.db /master_sensors.csv
+RUN g++ master_server.cpp mongoose.c -o master_server -lsqlite3 -lmemcached -lmosquitto
+

@@ -1,0 +1,17 @@
+FROM ubuntu:22.04
+
+RUN apt update && apt install -y g++ sqlite3 libsqlite3-dev memcached libmemcached-tools libmemcached-dev
+
+ARG CACHEBUST=0
+
+COPY src/slave_server.cpp /slave_server.cpp
+COPY src/mongoose.c /mongoose.c
+COPY src/mongoose.h /mongoose.h
+COPY slave1/slave1_init_db.sh /slave1_init_db.sh
+COPY slave1/slave1_sensors.csv /slave1_sensors.csv
+
+RUN chmod +x /slave1_init_db.sh /slave1_sensors.csv
+RUN /slave1_init_db.sh /slave1.db /slave1_sensors.csv 
+RUN g++ slave_server.cpp mongoose.c -o slave_server -lsqlite3 -lmemcached
+
+

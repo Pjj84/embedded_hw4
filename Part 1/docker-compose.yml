@@ -1,0 +1,49 @@
+services:
+  master:
+    build: 
+        context: .
+        dockerfile: Dockerfile.master
+    container_name: master
+    command: >
+      bash -c "./master_server master.db ${MASTER_IP}:${LOCAL_PORT} ${SLAVE1_IP}:${LOCAL_PORT} ${SLAVE2_IP}:${LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${MASTER_IP}
+    ports:
+      - "${MASTER_PORT}:${LOCAL_PORT}"
+
+
+  slave1:
+    build: 
+        context: .
+        dockerfile: Dockerfile.slave1
+    container_name: slave1
+    command: >
+      bash -c "./slave_server slave1.db ${SLAVE1_IP}:${LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE1_IP}
+    ports:
+      - "${SLAVE1_PORT}:${LOCAL_PORT}"
+
+
+  slave2:
+    build:
+        context: .
+        dockerfile: Dockerfile.slave2
+    container_name: slave2
+    command: >
+      bash -c "./slave_server slave2.db ${SLAVE2_IP}:${LOCAL_PORT}"
+    networks:
+      iot-net:
+        ipv4_address: ${SLAVE2_IP}
+    ports:
+      - "${SLAVE2_PORT}:${LOCAL_PORT}"
+
+
+networks:
+  iot-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

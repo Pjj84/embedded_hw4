@@ -1,0 +1,16 @@
+FROM ubuntu:22.04
+
+RUN apt update && apt install -y g++ sqlite3 libsqlite3-dev memcached snmp snmpd libmemcached-tools libmemcached-dev libsnmp-dev
+
+ARG CACHEBUST=0
+
+COPY src/slave_server.cpp /slave_server.cpp
+COPY src/mongoose.c /mongoose.c
+COPY src/mongoose.h /mongoose.h
+COPY slave2/slave2_init_db.sh /slave2_init_db.sh
+COPY slave2/slave2_sensors.csv /slave2_sensors.csv
+
+RUN chmod +x /slave2_init_db.sh /slave2_sensors.csv
+RUN /slave2_init_db.sh /slave2.db /slave2_sensors.csv 
+RUN g++ slave_server.cpp mongoose.c -o slave_server -lsqlite3 -lmemcached $(net-snmp-config --agent-libs)
+

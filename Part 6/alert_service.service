@@ -1,0 +1,15 @@
+[Unit]
+Description=Sensor Polling Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Environment=MASTER_PORT=8001
+Environment=INTERVAL=5
+ExecStart=/usr/local/bin/alert_service.sh
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
