@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2023.7.16)  30 JUL 2026 23:34
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023) (preloaded format=xelatex 2023.7.16)  30 JUL 2026 23:37
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -713,11 +713,9 @@ LaTeX Font Info:    ... okay on input line 33.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring ON on input line 33.
+(./report.out) (./report.out)
 \@outlinefile=\write4
 \openout4 = `report.out'.
-
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
 
 LaTeX Font Info:    Calculating math sizes for size <14> on input line 40.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -726,54 +724,19 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <9.79996> on input line 40.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 40.
-/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex:66: Undefined control sequence.
-<argument> \<
-             
-l.66 ...1\.99999\.\<filed\_type\>\.\<sensor\_id\>}
-                                                   است. این در خواست
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+ [1
 
-/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex:66: Undefined control sequence.
-<argument> \<
-             
-l.66 ...1\.99999\.\<filed\_type\>\.\<sensor\_id\>}
-                                                   است. این در خواست
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-File: images/net_diag_2.jpg Graphic file (type bmp)
-<images/net_diag_2.jpg>
-[1
-
-]
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 146.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 146.
- [2] [3] [4] [5] (./report.aux)
-
-Package rerunfilecheck Warning: File `report.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `report.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
+] (./report.aux)
+Package rerunfilecheck Info: File `report.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 16682 strings out of 476683
- 332224 string characters out of 5804047
- 1855018 words of memory out of 5000000
- 36631 multiletter control sequences out of 15000+600000
- 514807 words of font info for 81 fonts, out of 8000000 for 9000
+ 16648 strings out of 476683
+ 331526 string characters out of 5804047
+ 1850018 words of memory out of 5000000
+ 36607 multiletter control sequences out of 15000+600000
+ 513856 words of font info for 73 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 87i,8n,91p,2454b,613s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 87i,5n,91p,2454b,426s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.xdv (5 pages, 59712 bytes).
+Output written on report.xdv (1 page, 8628 bytes).

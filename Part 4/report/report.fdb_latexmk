@@ -1,19 +1,16 @@
 # Fdb version 4
-["xdvipdfmx"] 1785441708 "report.xdv" "report.pdf" "report" 1785441708 0
-  "report.xdv" 1785441856 59712 9e2d66f73963c4c2787ef9f17f00581c "xelatex"
+["xdvipdfmx"] 1785442047 "report.xdv" "report.pdf" "report" 1785442048 0
+  "report.xdv" 1785442047 8628 e67d1104fbdcbcb5f4a5194408bbc81a "xelatex"
   (generated)
   "report.pdf"
   (rewritten before read)
-["xelatex"] 1785441854 "/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex" "report.xdv" "report" 1785441856 2
-  "/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex" 1785441852 9601 4c2f1a12d5fb9b000170ac4a72ef5c5f ""
+["xelatex"] 1785442045 "/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex" "report.xdv" "report" 1785442048 0
+  "/Users/parsajoneydi/Desktop/EmbHW4/Part 4/report/report.tex" 1785442045 2603 25807c02421cc496c1b74898fdea8beb ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm" 1136768653 1524 4414a8315f39513458b80dfc63bff03a ""
-  "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm" 1136768653 1512 f21f83efb36853c0b70002322c1ab3ad ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
-  "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmr6.tfm" 1136768653 1300 b62933e007d01cfd073f79b963c01526 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1136768653 1124 6c73e740cf17375f03eec0ee63599741 ""
-  "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2023/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1575674566 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "/usr/local/texlive/2023/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1576625341 40635 c40361e206be584d448876bba8a64a3b ""
   "/usr/local/texlive/2023/texmf-dist/tex/generic/bitset/bitset.sty" 1576016050 33961 6b5c75130e435b2bfdb9f480a09a39f9 ""
@@ -111,10 +108,9 @@
   "/usr/local/texlive/2023/texmf-dist/web2c/texmf.cnf" 1677365944 40745 87bb86a62d462f93a1efc6b0c65c872e ""
   "/usr/local/texlive/2023/texmf-var/web2c/xetex/xelatex.fmt" 1689498158 10502833 a2a58f3ba800a32f67786bf1c383db27 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "images/net_diag_2.jpg" 1785341635 918665 120abf5bbad8a2a1ccde82046c02a8b5 ""
-  "report.aux" 1785441856 689 4350949efc2fde57e17e442380ab78b7 "xelatex"
-  "report.out" 1785441856 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "report.tex" 1785441852 9601 4c2f1a12d5fb9b000170ac4a72ef5c5f ""
+  "report.aux" 1785442047 555 8b8add3d41b6da84b343a9939cbd0b14 "xelatex"
+  "report.out" 1785442047 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "report.tex" 1785442045 2603 25807c02421cc496c1b74898fdea8beb ""
   (generated)
   "report.aux"
   "report.log"

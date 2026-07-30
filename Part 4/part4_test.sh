@@ -171,16 +171,24 @@ for entry in "${SENSORS[@]}"; do
     id="${entry%%:*}"
     type="${entry#*:}"
     
-    echo "Name: \n"
+    echo "Name: "
     URL="http://localhost:${MASTER_PORT}?sensor_id=${id}&field_type=0"
-    echo "Location: \n"
-    URL="http://localhost:${MASTER_PORT}?sensor_id=${id}&field_type=1"
-    echo "Last Value: \n"
-    URL="http://localhost:${MASTER_PORT}?sensor_id=${id}&field_type=2"
-    
     echo "Requesting: $URL"
     curl -s "$URL" || echo " [Warning: Request to sensor_id $id failed]"
     echo ""
+
+    echo "Location: "
+    URL="http://localhost:${MASTER_PORT}?sensor_id=${id}&field_type=1"
+    echo "Requesting: $URL"
+    curl -s "$URL" || echo " [Warning: Request to sensor_id $id failed]"
+    echo ""
+
+    echo "Last Value: "
+    URL="http://localhost:${MASTER_PORT}?sensor_id=${id}&field_type=2"
+    echo "Requesting: $URL"
+    curl -s "$URL" || echo " [Warning: Request to sensor_id $id failed]"
+    echo ""
+    
 done
 
 echo "=== Stopping Docker Services ==="
